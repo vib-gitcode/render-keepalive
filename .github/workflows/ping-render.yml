@@ -9,7 +9,7 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping Render service
+      - name: Ping fetch route
         run: curl -s https://icode-server.onrender.com/fetch
-      - name: Ping API route
+      - name: Ping send route
         run: curl -s https://icode-server.onrender.com/send
