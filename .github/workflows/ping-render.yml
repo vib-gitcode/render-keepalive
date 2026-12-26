@@ -10,4 +10,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Ping Render service
-        run: curl -s https://icode-server.onrender.com/
+        run: curl -s https://icode-server.onrender.com/fetch
+      - name: Ping API route
+        run: curl -s https://icode-server.onrender.com/send
