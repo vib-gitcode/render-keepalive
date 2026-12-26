@@ -1,15 +1,21 @@
-name: Keep Render Awake
+name: Keep Render Alive
 
 on:
   schedule:
-    - cron: "*/10 * * * *"   # runs every 10 minutes
-  workflow_dispatch:         # lets you run it manually
+    - cron: "*/10 * * * *"   # every 10 minutes (UTC)
+  workflow_dispatch:
 
 jobs:
-  ping:
+  keepalive:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Ping fetch route
-        run: curl -s https://icode-server.onrender.com/fetch
-      - name: Ping send route
-        run: curl -s https://icode-server.onrender.com/send
+      - name: Ping /fetch
+        run: |
+          echo "Pinging /fetch..."
+          curl -v --retry 3 --fail https://icode-server.onrender.com/fetch
+
+      - name: Ping /send
+        run: |
+          echo "Pinging /send..."
+          curl -v --retry 3 --fail https://icode-server.onrender.com/send
